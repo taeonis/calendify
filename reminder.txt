@@ -1,0 +1,1 @@
+source calendify-venv/bin/activate
