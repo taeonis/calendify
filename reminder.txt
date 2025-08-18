@@ -1,1 +1,3 @@
-source calendify-venv/bin/activate
+python3 -m pip freeze > requirements.txt
+
+source _calendify-venv/bin/activate

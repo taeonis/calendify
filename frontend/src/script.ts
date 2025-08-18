@@ -1,4 +1,4 @@
-import { generateCodeVerifier, generateCodeChallenge } from "./utils";
+import { generateCodeVerifier, generateCodeChallenge } from "./utils.ts";
 
 const clientId = "e7fecddac05a47f694c3960f1b797777";
 const params = new URLSearchParams(window.location.search);
@@ -40,10 +40,17 @@ async function getAccessToken(clientId: string, code: string) {
     params.append("redirect_uri", "http://127.0.0.1:5173/callback");
     params.append("code_verifier", verifier!);
 
-    const result = await fetch("https://accounts.spotify.com/api/token", {
+    const result = await fetch("http://127.0.0.1:3001/api/token", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: params
+        //headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: { "Content-Type": "application/json" },
+        //body: params
+        body: JSON.stringify({
+            clientId,
+            code,
+            verifier,
+            redirectUri: "http://127.0.0.1:5173/callback"
+        })
     });
 
     const { access_token } = await result.json();
